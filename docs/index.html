@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retail Analytics Dashboard</title>
+<meta name="claude:search" content="An interactive retail analytics dashboard for an Indian store's 2024 to 2025 orders, in rupees. Three tabs cover overview and customers, products and shopping behavior, and recommendations, with filters for date range, region, gender and channel. Light card layout with KPI tiles, line, bar, donut charts and a heatmap, like a Power BI or Lovable sales report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, businesslike retail report; numbers first, no decoration.
+   IDEA: a store manager's morning sales board, three tabs of white cards.
+   PICTURE: the monthly 2024 vs 2025 revenue line with the festive band.
+   COLOUR and TYPE: warm white ground, indigo lead, saffron for festive and alerts; Manrope.
+   LAYOUT: sticky tabs + filter bar, dense 12-column card grid that fits one desktop screen. */
+:root{color-scheme:light;--bg:#f4f3f0;--card:#fff;--ink:#16181d;--mute:#667085;--line:#e6e4df;--ind:#3b4cca;--ind2:#9aa5f0;--saf:#f08c00;--red:#d1433f;--grn:#1f8a5b;--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px max(2vw,14px) 8px;border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
+h1 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:8px}
+.tabs{display:flex;gap:4px;background:#e9e7e2;padding:4px;border-radius:12px;flex-wrap:wrap}
+.tabs a{padding:7px 14px;border-radius:9px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
+.tabs a[aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0001}
+.fil{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;font-size:13px}
+.fil .g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.fil .g>span{color:var(--mute);font-weight:600;margin-right:2px}
+.fil input[type=date]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:32px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:99px;padding:5px 11px;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#fff}
+.chip:focus-visible,.tabs a:focus-visible,button:focus-visible{outline:2px solid var(--saf);outline-offset:2px}
+.reset{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--ind);cursor:pointer;padding:6px 4px}
+main{padding:12px max(2vw,14px) 20px}
+.page{display:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.page.on{display:grid}
+.c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:0 1px 2px #0000000a}
+.c h2{font-size:13px;font-weight:700;margin:0 0 6px;color:#30343c}
+.c h2 em{font-style:normal;font-weight:500;color:var(--mute)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s12{grid-column:span 12}
+.kpi .l{color:var(--mute);font-size:12px;font-weight:600}
+.kpi .v{font-size:clamp(20px,1.9vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.kpi .d{font-size:12px;font-weight:600;white-space:nowrap}
+.up{color:var(--grn)}.dn{color:var(--red)}.na{color:var(--mute)}
+.kpi.beh{background:#fbfaf7}
+.ch{position:relative;height:190px}
+.ch.t{height:170px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.mini{background:#f7f6f3;border-radius:10px;padding:8px 10px}
+.mini .l{font-size:12px;color:var(--mute);font-weight:600}.mini .v{font-size:19px;font-weight:800;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hm{display:grid;grid-template-columns:88px repeat(5,minmax(0,1fr));gap:3px;font-size:12px}
+.hm div{padding:7px 4px;border-radius:6px;text-align:center;white-space:nowrap}
+.hm .h{color:var(--mute);font-weight:600;background:none}
+.hm .rl{text-align:left;font-weight:600;background:none}
+.leg{display:grid;gap:4px;font-size:12.5px;align-content:center}
+.leg div{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.leg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;flex:none}
+.leg b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec{display:flex;flex-direction:column;gap:6px;padding:18px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.tag.m{background:#eef0ff;color:var(--ind)}.tag.p{background:#fff1dc;color:#a35b00}
+.rec h3{margin:4px 0 0;font-size:17px}
+.rec .big{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--ind);line-height:1.15}
+.rec p{margin:0;color:#3c414b;font-size:14px}
+.rec .why{font-size:12.5px;color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute)}
+#tip{position:fixed;pointer-events:none;background:#16181d;color:#fff;font-size:12px;padding:6px 9px;border-radius:7px;z-index:9;display:none;max-width:240px}
+#load{grid-column:span 12;padding:60px 0;text-align:center;color:var(--mute)}
+@media(max-width:1100px){.s2{grid-column:span 4}.s3{grid-column:span 6}.s4,.s5,.s7{grid-column:span 6}}
+@media(max-width:720px){.page>*{grid-column:span 12!important}.kpi.s2{grid-column:span 6!important}header{position:static}.hm{grid-template-columns:70px repeat(5,minmax(0,1fr));font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <h1>Retail Analytics Dashboard<small>Indian retail store · Jan 2024 to Dec 2025 · ₹</small></h1>
+  <nav class="tabs" aria-label="Pages">
+   <a href="#overview" data-p="overview">Overview &amp; Customers</a>
+   <a href="#products" data-p="products">Products &amp; Behavior</a>
+   <a href="#recommendations" data-p="recommendations">Recommendations</a>
+  </nav>
+ </div>
+ <div class="fil" id="fil">
+  <div class="g"><span>Dates</span><input type="date" id="d0" value="2024-01-01" min="2024-01-01" max="2025-12-31" aria-label="From date"> to <input type="date" id="d1" value="2025-12-31" min="2024-01-01" max="2025-12-31" aria-label="To date"></div>
+  <div class="g" data-f="region"><span>Region</span></div>
+  <div class="g" data-f="gender"><span>Gender</span></div>
+  <div class="g" data-f="ch"><span>Channel</span></div>
+  <button class="reset" id="reset" type="button">Reset filters</button>
+ </div>
+</header>
+<main>
+<div id="load">Loading 32,000 orders…</div>
+
+<section class="page" id="p-overview">
+ <div class="c kpi s2"><div class="l">Total revenue</div><div class="v" id="k-rev">—</div><div class="d" id="k-rev-d"></div></div>
+ <div class="c kpi s2"><div class="l">Total orders</div><div class="v" id="k-ord">—</div><div class="d" id="k-ord-d"></div></div>
+ <div class="c kpi s2"><div class="l">Total customers</div><div class="v" id="k-cus">—</div><div class="d" id="k-cus-d"></div></div>
+ <div class="c kpi s2"><div class="l">Average order value</div><div class="v" id="k-aov">—</div><div class="d" id="k-aov-d"></div></div>
+ <div class="c s4" style="padding:10px 12px"><h2>Customer behavior</h2>
+  <div class="row">
+   <div class="mini"><div class="l">One-time buyers</div><div class="v" id="b-one">—</div></div>
+   <div class="mini"><div class="l">Spend / customer</div><div class="v" style="font-size:15px" id="b-sub">—</div></div>
+   <div class="mini"><div class="l">Top 10% share</div><div class="v" id="b-top">—</div></div>
+  </div></div>
+ <div class="c s7"><h2>Monthly revenue <em>· 2024 vs 2025, Oct–Dec festive peak shaded</em></h2><div class="ch"><canvas id="c-month"></canvas></div></div>
+ <div class="c s5"><h2>Revenue share by channel <em>· with AOV</em></h2><div class="row" style="align-items:center"><div class="ch" style="flex:1.1"><canvas id="c-chan"></canvas></div><div class="leg" id="l-chan"></div></div></div>
+ <div class="c s5"><h2>Revenue by age group and gender</h2><div class="ch"><canvas id="c-age"></canvas></div></div>
+ <div class="c s3"><h2>Revenue by region</h2><div class="ch"><canvas id="c-reg"></canvas></div></div>
+ <div class="c s4"><h2>Top 10 cities by revenue</h2><div class="ch"><canvas id="c-city"></canvas></div></div>
+</section>
+
+<section class="page" id="p-products">
+ <div class="c s5"><h2>Revenue and units by category</h2><div class="ch"><canvas id="c-cat"></canvas></div></div>
+ <div class="c s3"><h2>Top 3 brands per category</h2><div id="t-brand"></div></div>
+ <div class="c s4"><h2>Who buys what <em>· revenue by category × age group</em></h2><div class="hm" id="hm"></div><div class="note" style="margin-top:6px">Darker = bigger share of that age group's spend</div></div>
+ <div class="c s4"><h2>Discounts</h2>
+  <div class="row"><div class="mini"><div class="l">AOV with discount</div><div class="v" id="d-with">—</div></div><div class="mini"><div class="l">AOV without</div><div class="v" id="d-wo">—</div></div></div>
+  <div class="ch t"><canvas id="c-disc"></canvas></div></div>
+ <div class="c s4"><h2>Ratings</h2>
+  <div class="row"><div class="mini"><div class="l">On time (1–8 days)</div><div class="v" id="r-on">—</div></div><div class="mini"><div class="l">Late (9+ days)</div><div class="v" id="r-late">—</div></div></div>
+  <div class="ch t"><canvas id="c-rate"></canvas></div></div>
+ <div class="c s4"><h2>Payment methods <em>· share and return rate</em></h2>
+  <div class="row"><div class="ch" style="height:225px;flex:.9"><canvas id="c-pay"></canvas></div><div class="ch" style="height:225px;flex:1.3"><canvas id="c-payret"></canvas></div></div></div>
+</section>
+
+<section class="page" id="p-recommendations">
+ <div class="c s12" style="padding:14px 18px"><h2 style="font-size:16px;margin:0">Five moves for 2026</h2><div class="note">Based on the full cleaned 2024–2025 dataset (32,000 orders). Filters do not change these cards.</div></div>
+ <div id="recs" style="display:contents"></div>
+</section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script src="chart.umd.js"></script>
+<script>
+{
+const AGES=['18-24','25-34','35-44','45-54','55+'],GEN=['Female','Male','Non-binary'],REG=['North','South','East','West'],CHS=['Website','Mobile App','In-Store'],CATS=['Clothing','Accessories','Footwear','Beauty','Outerwear'],DISC=[0,.1,.15,.2,.3,.4],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const COL={ind:'#3b4cca',ind2:'#9aa5f0',saf:'#f08c00',red:'#d1433f',gray:'#c9ccd4'};
+const GCOL=['#3b4cca','#f08c00','#2aa39a'],CHCOL=['#3b4cca','#f08c00','#2aa39a'];
+const PAYCOL=['#3b4cca','#7d8ae6','#b4bcf2','#d1433f','#2aa39a','#f2b65c','#c9ccd4'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr0=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
+const rs=v=>v>=1e7?'₹'+(v/1e7).toFixed(2)+' Cr':v>=1e5?'₹'+(v/1e5).toFixed(2)+' L':'₹'+inr0.format(v);
+const num=v=>inr0.format(v),pct=(v,d=1)=>(v*100).toFixed(d)+'%';
+const F={region:new Set(REG),gender:new Set(GEN),ch:new Set(CHS)};
+const OPTS={region:REG,gender:GEN,ch:CHS};
+let D=null;const charts={};
+
+// filter chips
+for(const g of document.querySelectorAll('.g[data-f]')){const k=g.dataset.f;for(const v of OPTS[k]){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=v;b.setAttribute('aria-pressed','true');b.onclick=()=>{F[k].has(v)?F[k].delete(v):F[k].add(v);if(!F[k].size)OPTS[k].forEach(x=>F[k].add(x));syncChips();render()};b.dataset.v=v;g.appendChild(b)}}
+function syncChips(){for(const g of document.querySelectorAll('.g[data-f]'))for(const b of g.querySelectorAll('.chip'))b.setAttribute('aria-pressed',F[g.dataset.f].has(b.dataset.v))}
+$('d0').onchange=$('d1').onchange=()=>render();
+$('reset').onclick=()=>{$('d0').value='2024-01-01';$('d1').value='2025-12-31';for(const k in F)OPTS[k].forEach(x=>F[k].add(x));syncChips();render()};
+
+// tabs
+function route(){const p=(location.hash||'#overview').slice(1);const ok=['overview','products','recommendations'].includes(p)?p:'overview';for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.p===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(D)for(const s of document.querySelectorAll('.page'))s.classList.toggle('on',s.id==='p-'+ok);$('fil').style.display=ok==='recommendations'?'none':''}
+addEventListener('hashchange',route);route();
+
+// shared html tooltip
+const tip=$('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block';const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'});
+
+// load + parse
+fetch('orders.csv').then(async r=>{
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ const rd=r.body.getReader();const parts=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('load').textContent='Loading orders… '+(got/1048576).toFixed(1)+' MB'}
+ const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+ const L=txt.trim().split('\n');const h=L[0].split(',');const ix=Object.fromEntries(h.map((c,i)=>[c,i]));const n=L.length-1;
+ D={n,date:new Array(n),y:new Int16Array(n),m:new Int8Array(n),cust:new Array(n),gen:new Array(n),age:new Array(n),city:new Array(n),reg:new Array(n),sub:new Int8Array(n),cat:new Array(n),brand:new Array(n),qty:new Int16Array(n),disc:new Float32Array(n),net:new Float64Array(n),ch:new Array(n),pay:new Array(n),days:new Int16Array(n),ret:new Int8Array(n),rate:new Float32Array(n)};
+ for(let i=0;i<n;i++){const f=L[i+1].split(',');const d=f[ix.order_date];D.date[i]=d;D.y[i]=+d.slice(0,4);D.m[i]=+d.slice(5,7)-1;D.cust[i]=f[ix.customer_id];D.gen[i]=f[ix.gender];D.age[i]=f[ix.age_group];D.city[i]=f[ix.city];D.reg[i]=f[ix.region];D.sub[i]=+f[ix.is_subscriber];D.cat[i]=f[ix.category];D.brand[i]=f[ix.brand];D.qty[i]=+f[ix.quantity];D.disc[i]=+f[ix.discount_pct];D.net[i]=+f[ix.net_amount];D.ch[i]=f[ix.sales_channel];D.pay[i]=f[ix.payment_method];D.days[i]=+f[ix.delivery_days];D.ret[i]=+f[ix.is_returned];const rr=f[ix.review_rating];D.rate[i]=rr===''||rr===undefined?NaN:+rr}
+ $('load').remove();route();render();
+}).catch(e=>{const l=$('load');if(l)l.textContent='Could not load the data: '+e.message;console.error(e)});
+
+function sel(from,to){const o=[];for(let i=0;i<D.n;i++){const d=D.date[i];if(d<from||d>to)continue;if(!F.region.has(D.reg[i])||!F.gender.has(D.gen[i])||!F.ch.has(D.ch[i]))continue;o.push(i)}return o}
+const shiftY=(s,k)=>(+s.slice(0,4)+k)+s.slice(4);
+function tot(ix){let r=0;const c=new Set();for(const i of ix){r+=D.net[i];c.add(D.cust[i])}return {rev:r,ord:ix.length,cus:c.size,aov:ix.length?r/ix.length:0}}
+function delta(el,c,p,lbl){if(!p){el.className='d na';el.textContent='n/a vs previous year';return}const v=(c-p)/p;el.className='d '+(v>=0?'up':'dn');el.textContent=(v>=0?'▲ ':'▼ ')+Math.abs(v*100).toFixed(1)+'% '+lbl}
+
+Chart.defaults.font.family='Manrope,system-ui,sans-serif';Chart.defaults.font.size=12;Chart.defaults.color='#667085';Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.plugins.legend.labels.boxHeight=10;Chart.defaults.maintainAspectRatio=false;Chart.defaults.animation={duration:250};
+Chart.defaults.plugins.tooltip.backgroundColor='#16181d';
+const festive={id:'festive',beforeDatasetsDraw(c){if(c.canvas.id!=='c-month')return;const x=c.scales.x,a=c.chartArea;const x0=x.getPixelForValue(9)-x.width/24,x1=x.getPixelForValue(11)+x.width/24;const g=c.ctx;g.save();g.fillStyle='rgba(240,140,0,.11)';g.fillRect(x0,a.top,Math.min(x1,a.right)-x0,a.bottom-a.top);g.fillStyle='#a35b00';g.font='600 11px Manrope';g.fillText('Festive peak',x0+6,a.top+12);g.restore()}};
+Chart.register(festive);
+const rsTick=v=>v>=1e5?'₹'+(v/1e5).toFixed(1)+'L':v>=1e3?'₹'+(v/1e3).toFixed(0)+'k':'₹'+v;
+const grid={color:'#eeece8'};
+function mk(id,cfg){if(charts[id]){const c=charts[id];c.data.labels=cfg.data.labels;cfg.data.datasets.forEach((d,i)=>{if(c.data.datasets[i])Object.assign(c.data.datasets[i],d);else c.data.datasets.push(d)});c.data.datasets.length=cfg.data.datasets.length;c.update();return}charts[id]=new Chart($(id),cfg)}
+const tipRs=ctx=>' '+(ctx.dataset.label?ctx.dataset.label+': ':'')+rs(ctx.parsed.y??ctx.parsed.x??ctx.parsed);
+
+function render(){
+ if(!D)return;
+ let from=$('d0').value||'2024-01-01',to=$('d1').value||'2025-12-31';if(from>to)[from,to]=[to,from];
+ const ix=sel(from,to);const T=tot(ix);
+ // YoY: latest year inside the range vs same window one year earlier
+ const ly=+to.slice(0,4),cf=from.slice(0,4)==String(ly)?from:ly+'-01-01';
+ const C=tot(sel(cf,to)),P=tot(sel(shiftY(cf,-1),shiftY(to,-1)));const lbl='vs '+(ly-1)+' (same period)';
+ $('k-rev').textContent=rs(T.rev);$('k-ord').textContent=num(T.ord);$('k-cus').textContent=num(T.cus);$('k-aov').textContent='₹'+T.aov.toFixed(2);
+ delta($('k-rev-d'),C.rev,P.rev,lbl);delta($('k-ord-d'),C.ord,P.ord,lbl);delta($('k-cus-d'),C.cus,P.cus,lbl);delta($('k-aov-d'),C.aov,P.aov,lbl);
+
+ // aggregates
+ const mon={2024:Array(12).fill(0),2025:Array(12).fill(0)},ag={},reg={},city={},ch={},cat={},br={},hm={},dsc={},pay={},rc={};
+ const cust=new Map();let dw=[0,0],dn=[0,0],on=[0,0],late=[0,0];
+ const add=(o,k,v)=>o[k]=(o[k]||0)+v;
+ for(const i of ix){const v=D.net[i];mon[D.y[i]][D.m[i]]+=v;add(ag,D.age[i]+'|'+D.gen[i],v);add(reg,D.reg[i],v);add(city,D.city[i],v);
+  const c=ch[D.ch[i]]||(ch[D.ch[i]]={r:0,n:0});c.r+=v;c.n++;
+  const k=cat[D.cat[i]]||(cat[D.cat[i]]={r:0,u:0,rs:0,rn:0});k.r+=v;k.u+=D.qty[i];add(br,D.cat[i]+'|'+D.brand[i],v);add(hm,D.cat[i]+'|'+D.age[i],v);
+  const dk=Math.round(D.disc[i]*100);const dd=dsc[dk]||(dsc[dk]={n:0,r:0});dd.n++;dd.r+=D.ret[i];
+  if(D.disc[i]>0){dw[0]+=v;dw[1]++}else{dn[0]+=v;dn[1]++}
+  const p=pay[D.pay[i]]||(pay[D.pay[i]]={n:0,r:0});p.n++;p.r+=D.ret[i];
+  const rt=D.rate[i];if(rt===rt){k.rs+=rt;k.rn++;const dy=D.days[i];if(dy>=9){late[0]+=rt;late[1]++}else if(dy>=1){on[0]+=rt;on[1]++}}
+  const cu=cust.get(D.cust[i])||{n:0,s:0,sub:D.sub[i]};cu.n++;cu.s+=v;cust.set(D.cust[i],cu)}
+
+ // behavior strip
+ const cs=[...cust.values()];let one=0,ss=[0,0],ns=[0,0];for(const c of cs){if(c.n===1)one++;if(c.sub){ss[0]+=c.s;ss[1]++}else{ns[0]+=c.s;ns[1]++}}
+ const sp=cs.map(c=>c.s).sort((a,b)=>b-a);const k10=Math.ceil(sp.length*.1);let t10=0;for(let i=0;i<k10;i++)t10+=sp[i];
+ $('b-one').textContent=cs.length?pct(one/cs.length):'—';
+ $('b-sub').textContent=(ss[1]?rs(ss[0]/ss[1]):'—')+' vs '+(ns[1]?rs(ns[0]/ns[1]):'—');$('b-sub').dataset.tip='Subscribers vs non-subscribers, average spend per customer';
+ $('b-top').textContent=T.rev?pct(t10/T.rev):'—';$('b-top').dataset.tip='Top '+num(k10)+' customers by spend';
+
+ // monthly
+ mk('c-month',{type:'line',data:{labels:MON,datasets:[{label:'2024',data:mon[2024],borderColor:COL.ind2,backgroundColor:COL.ind2,tension:.3,pointRadius:2,borderWidth:2},{label:'2025',data:mon[2025],borderColor:COL.ind,backgroundColor:COL.ind,tension:.3,pointRadius:2,borderWidth:2.5}]},options:{interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end'},tooltip:{callbacks:{label:tipRs}}},scales:{y:{ticks:{callback:rsTick},grid},x:{grid:{display:false}}}}});
+ // channel donut
+ const chR=CHS.map(c=>ch[c]?.r||0),chT=chR.reduce((a,b)=>a+b,0)||1;
+ mk('c-chan',{type:'doughnut',data:{labels:CHS,datasets:[{data:chR,backgroundColor:CHCOL,borderWidth:2,borderColor:'#fff'}]},options:{cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+rs(c.parsed)+' · '+pct(c.parsed/chT)+' · AOV ₹'+((ch[c.label]?.r||0)/(ch[c.label]?.n||1)).toFixed(0)}}}}});
+ $('l-chan').innerHTML='<div style="color:#667085;font-size:11.5px"><span>Channel</span><span>Share · AOV</span></div>'+CHS.map((c,i)=>`<div data-tip="${esc(c)}: ${rs(chR[i])} from ${num(ch[c]?.n||0)} orders"><span><i style="background:${CHCOL[i]}"></i>${esc(c)}</span><b>${pct(chR[i]/chT)} · ₹${((ch[c]?.r||0)/(ch[c]?.n||1)).toFixed(0)}</b></div>`).join('');
+ // age x gender
+ mk('c-age',{type:'bar',data:{labels:AGES,datasets:GEN.map((g,j)=>({label:g,data:AGES.map(a=>ag[a+'|'+g]||0),backgroundColor:GCOL[j],borderRadius:3}))},options:{plugins:{legend:{position:'top',align:'end'},tooltip:{callbacks:{label:tipRs}}},scales:{y:{ticks:{callback:rsTick},grid},x:{grid:{display:false}}}}});
+ // region
+ const rg=REG.map(r=>[r,reg[r]||0]).sort((a,b)=>b[1]-a[1]);
+ mk('c-reg',{type:'bar',data:{labels:rg.map(r=>r[0]),datasets:[{label:'Revenue',data:rg.map(r=>r[1]),backgroundColor:COL.ind,borderRadius:3}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+rs(c.parsed.y)+' · '+pct(c.parsed.y/(T.rev||1))}}},scales:{y:{ticks:{callback:rsTick},grid},x:{grid:{display:false}}}}});
+ // cities
+ const ct=Object.entries(city).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ mk('c-city',{type:'bar',data:{labels:ct.map(c=>c[0]),datasets:[{label:'Revenue',data:ct.map(c=>c[1]),backgroundColor:COL.ind2,borderRadius:3}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+rs(c.parsed.x)}}},scales:{x:{ticks:{callback:rsTick,maxTicksLimit:5},grid},y:{grid:{display:false},ticks:{autoSkip:false,font:{size:11}}}}}});
+
+ // page 2: categories
+ const cg=CATS.map(c=>[c,cat[c]||{r:0,u:0,rs:0,rn:0}]).sort((a,b)=>b[1].r-a[1].r);
+ mk('c-cat',{type:'bar',data:{labels:cg.map(c=>c[0]),datasets:[{label:'Revenue',data:cg.map(c=>c[1].r),backgroundColor:COL.ind,borderRadius:3,yAxisID:'y'},{label:'Units',data:cg.map(c=>c[1].u),backgroundColor:COL.saf,borderRadius:3,yAxisID:'y1'}]},options:{plugins:{legend:{position:'top',align:'end'},tooltip:{callbacks:{label:c=>c.dataset.label==='Units'?' Units: '+num(c.parsed.y):' Revenue: '+rs(c.parsed.y)}}},scales:{y:{ticks:{callback:rsTick},grid},y1:{position:'right',grid:{display:false},ticks:{callback:v=>num(v)}},x:{grid:{display:false}}}}});
+ // brands table
+ $('t-brand').innerHTML='<table><thead><tr><th>Category</th><th>Brand</th><th class="n">Revenue</th></tr></thead><tbody>'+CATS.map(c=>{const b=Object.entries(br).filter(([k])=>k.startsWith(c+'|')).sort((a,b)=>b[1]-a[1]).slice(0,3);return b.map(([k,v],i)=>`<tr><td>${i?'':'<b>'+esc(c)+'</b>'}</td><td>${i+1}. ${esc(k.split('|')[1])}</td><td class="n">${rs(v)}</td></tr>`).join('')}).join('')+'</tbody></table>';
+ $('t-brand').querySelector('table').style.fontSize='12px';for(const td of $('t-brand').querySelectorAll('td'))td.style.padding='1.5px 6px';
+ // heatmap
+ const ageTot=Object.fromEntries(AGES.map(a=>[a,CATS.reduce((s,c)=>s+(hm[c+'|'+a]||0),0)]));let mx=0;for(const c of CATS)for(const a of AGES)mx=Math.max(mx,(hm[c+'|'+a]||0)/(ageTot[a]||1));
+ $('hm').innerHTML='<div class="h"></div>'+AGES.map(a=>`<div class="h">${a}</div>`).join('')+CATS.map(c=>`<div class="rl">${c}</div>`+AGES.map(a=>{const v=hm[c+'|'+a]||0,sh=v/(ageTot[a]||1),t=mx?sh/mx:0;return `<div style="background:rgba(59,76,202,${(.08+.85*t).toFixed(2)});color:${t>.55?'#fff':'#16181d'}" data-tip="${c} · age ${a}: ${rs(v)} (${pct(sh)} of this age group's spend)">${pct(sh,0)}</div>`}).join('')).join('');
+ // discounts
+ $('d-with').textContent=dw[1]?'₹'+(dw[0]/dw[1]).toFixed(0):'—';$('d-wo').textContent=dn[1]?'₹'+(dn[0]/dn[1]).toFixed(0):'—';
+ $('d-with').dataset.tip=num(dw[1])+' discounted orders';$('d-wo').dataset.tip=num(dn[1])+' full-price orders';
+ const dr=DISC.map(d=>{const o=dsc[Math.round(d*100)];return o&&o.n?o.r/o.n:0});
+ mk('c-disc',{type:'bar',data:{labels:DISC.map(d=>d?Math.round(d*100)+'%':'None'),datasets:[{label:'Return rate',data:dr,backgroundColor:DISC.map(d=>d>=.3?COL.red:COL.ind2),borderRadius:3}]},options:{plugins:{legend:{display:false},title:{display:true,text:'Return rate by discount level',align:'start',font:{size:12,weight:600},padding:{bottom:4}},tooltip:{callbacks:{label:c=>' Return rate: '+pct(c.parsed.y)+' ('+num(dsc[Math.round(DISC[c.dataIndex]*100)]?.n||0)+' orders)'}}},scales:{y:{ticks:{callback:v=>(v*100).toFixed(0)+'%'},grid,beginAtZero:true},x:{grid:{display:false}}}}});
+ // ratings
+ $('r-on').textContent=on[1]?(on[0]/on[1]).toFixed(2)+' ★':'—';$('r-late').textContent=late[1]?(late[0]/late[1]).toFixed(2)+' ★':'—';
+ $('r-on').dataset.tip=num(on[1])+' rated shipped orders';$('r-late').dataset.tip=num(late[1])+' rated late orders';
+ mk('c-rate',{type:'bar',data:{labels:cg.map(c=>c[0]),datasets:[{label:'Avg rating',data:cg.map(c=>c[1].rn?c[1].rs/c[1].rn:0),backgroundColor:COL.saf,borderRadius:3}]},options:{plugins:{legend:{display:false},title:{display:true,text:'Average rating by category',align:'start',font:{size:12,weight:600},padding:{bottom:4}},tooltip:{callbacks:{label:c=>' '+c.parsed.y.toFixed(2)+' ★ from '+num(cg[c.dataIndex][1].rn)+' reviews'}}},scales:{y:{min:1,max:5,grid},x:{grid:{display:false},ticks:{font:{size:11}}}}}});
+ // payments
+ const pk=Object.keys(pay).sort((a,b)=>pay[b].n-pay[a].n),pn=ix.length||1;
+ mk('c-pay',{type:'doughnut',data:{labels:pk,datasets:[{data:pk.map(k=>pay[k].n),backgroundColor:pk.map(k=>k==='Cash on Delivery'?COL.red:PAYCOL[['UPI','Credit Card','Debit Card','Cash on Delivery','Net Banking','Cash','Unknown'].indexOf(k)]||COL.gray),borderWidth:2,borderColor:'#fff'}]},options:{cutout:'58%',plugins:{legend:{position:'bottom',labels:{font:{size:10.5},padding:6,boxWidth:8,boxHeight:8}},tooltip:{callbacks:{label:c=>' '+num(c.parsed)+' orders · '+pct(c.parsed/pn)}}}}});
+ mk('c-payret',{type:'bar',data:{labels:pk.map(k=>k==='Cash on Delivery'?'COD':k),datasets:[{label:'Return rate',data:pk.map(k=>pay[k].r/pay[k].n),backgroundColor:pk.map(k=>k==='Cash on Delivery'?COL.red:COL.ind2),borderRadius:3}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Return rate: '+pct(c.parsed.x)+' ('+num(pay[pk[c.dataIndex]].n)+' orders)'}}},scales:{x:{ticks:{callback:v=>(v*100).toFixed(0)+'%',maxTicksLimit:4},grid,beginAtZero:true},y:{grid:{display:false},ticks:{autoSkip:false,font:{size:11}}}}}});
+}
+
+// recommendations (static, full cleaned dataset)
+const RECS=[
+ ['p','Cap discounts at 20%','13.5% returns','Orders at 30–40% off are returned 13.5% of the time vs 8.1% at 10–20%, and their AOV is lower (₹90 vs ₹94). Keep everyday offers at or below 20%.'],
+ ['p','Fix late deliveries','2.8 vs 3.8 ★','Orders that take 9+ days average 2.8 stars vs 3.8 on time, and 8% of shipped orders are late. Tighten courier SLAs and flag at-risk orders early.'],
+ ['m','Plan for the festive peak','32% of revenue','October to December brings 32% of yearly revenue, with months about 40% above the rest of the year. Lock stock and campaigns by September.'],
+ ['m','Nudge COD buyers to prepaid','10.1% COD returns','Cash on Delivery orders are returned 10.1% of the time vs 7.8% for debit card and 5.6% for cash. Offer a small UPI or prepaid incentive at checkout.'],
+ ['m','Grow the subscriber base','+65% spend','Subscribers spend ₹863 per customer vs ₹523 for non-subscribers, and order 8.3 vs 5.0 times. Push subscription sign-up right after the first order.']];
+$('recs').innerHTML=RECS.map((r,i)=>`<div class="c rec ${i<3?'s4':'s6'}"><span class="tag ${r[0]}">${r[0]==='m'?'Marketing':'Product'}</span><h3>${r[1]}</h3><div class="big">${r[2]}</div><p>${r[3]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
