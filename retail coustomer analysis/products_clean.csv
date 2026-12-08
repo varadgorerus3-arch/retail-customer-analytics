@@ -1,0 +1,94 @@
+product_id,product_name,category,sub_category,brand,list_price
+P0001,Vanta T-Shirt,Clothing,T-Shirt,Vanta,60.33
+P0002,Northwind T-Shirt,Clothing,T-Shirt,Northwind,21.12
+P0003,Maple & Co T-Shirt,Clothing,T-Shirt,Maple & Co,78.42
+P0004,Maple & Co Shirt,Clothing,Shirt,Maple & Co,23.33
+P0005,Solstice Shirt,Clothing,Shirt,Solstice,44.28
+P0006,Vanta Shirt,Clothing,Shirt,Vanta,39.1
+P0007,Vanta Jeans,Clothing,Jeans,Vanta,43.82
+P0008,Northwind Jeans,Clothing,Jeans,Northwind,29.77
+P0009,Solstice Jeans,Clothing,Jeans,Solstice,51.05
+P0010,Maple & Co Dress,Clothing,Dress,Maple & Co,56.06
+P0011,Solstice Dress,Clothing,Dress,Solstice,64.28
+P0012,Northwind Dress,Clothing,Dress,Northwind,38.04
+P0013,Northwind Sweater,Clothing,Sweater,Northwind,27.65
+P0014,Solstice Sweater,Clothing,Sweater,Solstice,45.34
+P0015,Kestrel Sweater,Clothing,Sweater,Kestrel,17.85
+P0016,Maple & Co Hoodie,Clothing,Hoodie,Maple & Co,63.41
+P0017,Kestrel Hoodie,Clothing,Hoodie,Kestrel,77.89
+P0018,Northwind Hoodie,Clothing,Hoodie,Northwind,36.18
+P0019,Maple & Co Shorts,Clothing,Shorts,Maple & Co,23.44
+P0020,Northwind Shorts,Clothing,Shorts,Northwind,45.92
+P0021,UrbanLeaf Shorts,Clothing,Shorts,UrbanLeaf,29.75
+P0022,Kestrel Skirt,Clothing,Skirt,Kestrel,69.12
+P0023,Northwind Skirt,Clothing,Skirt,Northwind,60.52
+P0024,Solstice Skirt,Clothing,Skirt,Solstice,35.3
+P0025,Maple & Co Blouse,Clothing,Blouse,Maple & Co,33.74
+P0026,Solstice Blouse,Clothing,Blouse,Solstice,59.36
+P0027,Kestrel Blouse,Clothing,Blouse,Kestrel,24.08
+P0028,Solstice Trousers,Clothing,Trousers,Solstice,66.15
+P0029,UrbanLeaf Trousers,Clothing,Trousers,UrbanLeaf,58.22
+P0030,Vanta Trousers,Clothing,Trousers,Vanta,60.84
+P0031,UrbanLeaf Sneakers,Footwear,Sneakers,UrbanLeaf,46.78
+P0032,Vanta Sneakers,Footwear,Sneakers,Vanta,43.74
+P0033,Maple & Co Sneakers,Footwear,Sneakers,Maple & Co,110.21
+P0034,Kestrel Boots,Footwear,Boots,Kestrel,121.8
+P0035,Maple & Co Boots,Footwear,Boots,Maple & Co,106.17
+P0036,Vanta Boots,Footwear,Boots,Vanta,96.43
+P0037,Solstice Sandals,Footwear,Sandals,Solstice,82.41
+P0038,Kestrel Sandals,Footwear,Sandals,Kestrel,55.75
+P0039,Northwind Sandals,Footwear,Sandals,Northwind,79.02
+P0040,Solstice Loafers,Footwear,Loafers,Solstice,37.0
+P0041,Vanta Loafers,Footwear,Loafers,Vanta,63.77
+P0042,Northwind Loafers,Footwear,Loafers,Northwind,65.23
+P0043,UrbanLeaf Heels,Footwear,Heels,UrbanLeaf,109.72
+P0044,Northwind Heels,Footwear,Heels,Northwind,78.77
+P0045,Maple & Co Heels,Footwear,Heels,Maple & Co,127.68
+P0046,Vanta Jacket,Outerwear,Jacket,Vanta,65.31
+P0047,Maple & Co Jacket,Outerwear,Jacket,Maple & Co,172.8
+P0048,UrbanLeaf Jacket,Outerwear,Jacket,UrbanLeaf,128.52
+P0049,Kestrel Coat,Outerwear,Coat,Kestrel,168.37
+P0050,Vanta Coat,Outerwear,Coat,Vanta,125.85
+P0051,Northwind Coat,Outerwear,Coat,Northwind,114.77
+P0052,Northwind Raincoat,Outerwear,Raincoat,Northwind,111.51
+P0053,UrbanLeaf Raincoat,Outerwear,Raincoat,UrbanLeaf,64.9
+P0054,Vanta Raincoat,Outerwear,Raincoat,Vanta,70.06
+P0055,Solstice Puffer Vest,Outerwear,Puffer Vest,Solstice,95.2
+P0056,UrbanLeaf Puffer Vest,Outerwear,Puffer Vest,UrbanLeaf,214.76
+P0057,Kestrel Puffer Vest,Outerwear,Puffer Vest,Kestrel,182.39
+P0058,UrbanLeaf Handbag,Accessories,Handbag,UrbanLeaf,56.28
+P0059,Kestrel Handbag,Accessories,Handbag,Kestrel,26.39
+P0060,Solstice Handbag,Accessories,Handbag,Solstice,163.44
+P0061,Solstice Belt,Accessories,Belt,Solstice,108.47
+P0062,Kestrel Belt,Accessories,Belt,Kestrel,40.05
+P0063,Northwind Belt,Accessories,Belt,Northwind,155.62
+P0064,UrbanLeaf Sunglasses,Accessories,Sunglasses,UrbanLeaf,83.46
+P0065,Solstice Sunglasses,Accessories,Sunglasses,Solstice,116.64
+P0066,Northwind Sunglasses,Accessories,Sunglasses,Northwind,109.3
+P0067,Vanta Scarf,Accessories,Scarf,Vanta,17.07
+P0068,Maple & Co Scarf,Accessories,Scarf,Maple & Co,93.98
+P0069,Northwind Scarf,Accessories,Scarf,Northwind,66.08
+P0070,Maple & Co Hat,Accessories,Hat,Maple & Co,109.9
+P0071,UrbanLeaf Hat,Accessories,Hat,UrbanLeaf,39.0
+P0072,Northwind Hat,Accessories,Hat,Northwind,167.27
+P0073,Maple & Co Watch,Accessories,Watch,Maple & Co,13.88
+P0074,Vanta Watch,Accessories,Watch,Vanta,172.96
+P0075,Kestrel Watch,Accessories,Watch,Kestrel,91.99
+P0076,Solstice Backpack,Accessories,Backpack,Solstice,92.73
+P0077,Vanta Backpack,Accessories,Backpack,Vanta,93.42
+P0078,Kestrel Backpack,Accessories,Backpack,Kestrel,169.43
+P0079,Northwind Jewelry,Accessories,Jewelry,Northwind,66.37
+P0080,Maple & Co Jewelry,Accessories,Jewelry,Maple & Co,98.51
+P0081,Kestrel Jewelry,Accessories,Jewelry,Kestrel,84.61
+P0082,UrbanLeaf Perfume,Beauty,Perfume,UrbanLeaf,81.9
+P0083,Northwind Perfume,Beauty,Perfume,Northwind,22.94
+P0084,Solstice Perfume,Beauty,Perfume,Solstice,55.21
+P0085,Northwind Skincare Set,Beauty,Skincare Set,Northwind,63.43
+P0086,UrbanLeaf Skincare Set,Beauty,Skincare Set,UrbanLeaf,68.71
+P0087,Maple & Co Skincare Set,Beauty,Skincare Set,Maple & Co,71.95
+P0088,UrbanLeaf Lipstick,Beauty,Lipstick,UrbanLeaf,29.96
+P0089,Northwind Lipstick,Beauty,Lipstick,Northwind,14.92
+P0090,Solstice Lipstick,Beauty,Lipstick,Solstice,55.28
+P0091,UrbanLeaf Hair Care Kit,Beauty,Hair Care Kit,UrbanLeaf,36.74
+P0092,Kestrel Hair Care Kit,Beauty,Hair Care Kit,Kestrel,86.33
+P0093,Vanta Hair Care Kit,Beauty,Hair Care Kit,Vanta,34.69
